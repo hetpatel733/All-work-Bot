@@ -4,6 +4,20 @@ A unified single-screen AI task automation platform built with **Streamlit**, **
 
 ---
 
+## 🎬 Demo
+
+[![All-work-Bot demo](demo/allworkbot.gif)](demo/allworkbot.mp4)
+
+[Watch the full video](demo/allworkbot.mp4) (39 seconds, no sound). AI replies and app data in the video are simulated.
+
+Try the same demo without any API keys, after installing the requirements below:
+
+```bash
+python demo/demo_cli.py
+```
+
+---
+
 ## 🌟 Key Features
 
 - **Single-Screen Interface with Dedicated Compartments:**
@@ -26,12 +40,12 @@ Ensure you have `uv` installed (or use the existing virtual environment):
 ```bash
 # uv is installed
 uv venv .venv --python 3.12
-source .venv/bin/activate
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 uv pip install -r requirements.txt
 ```
 
 ### 2. Configure Environment
-Set up your `.env` file with your credentials:
+Copy `.env.example` to `.env` and add your credentials:
 ```bash
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-2.5-flash
