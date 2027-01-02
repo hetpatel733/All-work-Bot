@@ -33,6 +33,43 @@ python demo/demo_cli.py
 
 ---
 
+## 🧠 Composio Skill: one connection for every AI provider
+
+Normally, every time you change your AI provider you have to connect all your apps again. The [`composio-connect`](skills/composio-connect/SKILL.md) skill removes that step. Your app logins stay in Composio, and any AI agent that supports skills can use them.
+
+```
+Claude Code ─┐
+Codex ───────┤                                   ┌─ Gmail
+Gemini CLI ──┼─► composio-connect ─► Composio ───┼─ Slack
+Cursor ──────┤                                   ├─ GitHub
+Allworkbot ──┘   (uses Composio directly)        └─ 1,500+ more
+```
+
+**1. Add the skill to your AI agent:**
+
+```bash
+npx skills add hetpatel733/All-work-Bot --skill composio-connect
+```
+
+Or copy the `skills/composio-connect` folder into your agent's skills folder: `.claude/skills/` for Claude Code, `.agents/skills/` for Codex, Gemini CLI and Cursor.
+
+**2. Save your Composio key once** in `~/.composio-connect/.env`:
+
+```bash
+COMPOSIO_API_KEY=your_composio_api_key_here
+COMPOSIO_USER_ID=your_user_identifier
+```
+
+Use the same `COMPOSIO_USER_ID` as in Allworkbot, and the apps you connected there work in your other agents too.
+
+**3. Ask your agent**, for example: *"Connect my Notion"* or *"Create a GitHub issue for this bug"*. The agent finds the right tool, gives you a sign-in link if the app is not connected yet, and asks before it sends or changes anything.
+
+When you switch to another AI provider, repeat step 1 there. Your apps are already connected.
+
+The skill needs Python 3.9 or newer and no extra packages. It can also [set up the same connections over MCP](skills/composio-connect/references/mcp-clients.md).
+
+---
+
 ## 🚀 Quickstart
 
 ### 1. Prerequisites
@@ -72,6 +109,9 @@ Allworkbot/
 ├── agent.py               # LangChain + Gemini + Composio agent execution
 ├── composio_service.py    # Composio live toolkit discovery, OAuth & connections
 ├── db.py                  # Pure Python SQLite datastore
+├── skills/
+│   └── composio-connect/  # Skill that gives any AI agent your Composio apps
+├── tests/                 # Skill tests, no API key needed
 ├── requirements.txt       # Project dependencies
 ├── .env.example           # Example environment variables
 └── README.md              # Documentation
